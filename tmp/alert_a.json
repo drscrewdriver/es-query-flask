@@ -1,0 +1,34 @@
+[
+  {
+    "timestamp": "2025-12-11T12:05:00Z",
+    "level": "ERROR",
+    "thread": "main",
+    "throwable": "Exception",
+    "appName": "app1",
+    "message": "Service down"
+  },
+  {
+    "timestamp": "2025-12-11T12:06:00Z",
+    "level": "ERROR",
+    "thread": "worker",
+    "throwable": "BusinessException",
+    "appName": "app2",
+    "message": "Timeout"
+  },
+  {
+    "timestamp": "2025-12-11T12:07:00Z",
+    "level": "ERROR",
+    "thread": "main",
+    "throwable": "Exception",
+    "appName": "app3",
+    "message": "Crash"
+  },
+  {
+    "timestamp": "2025-12-11T12:08:00Z",
+    "level": "ERROR",
+    "thread": "worker",
+    "throwable": "Exception",
+    "appName": "app4",
+    "message": "OOM"
+  }
+]

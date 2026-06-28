@@ -1,0 +1,217 @@
+# ES查询配置文件
+# 支持多环境配置
+# 环境配置
+environments:
+  # 开发环境
+  dev:
+    host: "http://your-es-host-here:9200"
+    username: "your-es-username"
+    password: "your-es-password"
+    timeout: 30
+    
+  # 测试环境
+  test:
+    host: "http://your-es-host-here:9200"
+    username: "your-es-username"
+    password: "your-es-password"
+    timeout: 30
+    
+  # 生产环境
+  prod:
+    host: "https://prod-es.example.com:9200"
+    username: "prod_user"
+    password: "prod_password"
+    timeout: 60
+    # SSL配置（如果需要）
+    ssl_verify: true
+    # 代理配置（如果需要）
+    # proxy: "http://proxy.example.com:8080"
+
+# 预定义查询类型
+query_types:
+  # 日志查询
+  log_search:
+    description: "日志搜索查询"
+    indices: ["logs-*", "app-logs-*"]
+    query:
+      bool:
+        must:
+          - match:
+            message: "{keyword}"
+        filter:
+          - range:
+            timestamp:
+              gte: "{start_time}"
+              lte: "{end_time}"
+    sort:
+      - timestamp: 
+          order: "desc"
+    size: 100
+    
+  # 错误日志查询
+  error_search:
+    description: "错误日志查询"
+    indices: ["logs-*", "error-logs-*"]
+    query:
+      bool:
+        must:
+          - match:
+            level: "ERROR"
+          - match:
+            message: "{keyword}"
+        filter:
+          - range:
+            timestamp:
+              gte: "{start_time}"
+              lte: "{end_time}"
+    sort:
+      - timestamp: 
+          order: "desc"
+    size: 50
+    
+  # 用户活动查询
+  user_activity:
+    description: "用户活动查询"
+    indices: ["user-activity-*"]
+    query:
+      bool:
+        must:
+          - match:
+            user_id: "{user_id}"
+          - match:
+            action: "{action}"
+        filter:
+          - range:
+            timestamp:
+              gte: "{start_time}"
+              lte: "{end_time}"
+    sort:
+      - timestamp: 
+          order: "desc"
+    size: 200
+    
+  # 性能监控查询
+  performance_monitor:
+    description: "性能监控查询"
+    indices: ["metrics-*", "performance-*"]
+    query:
+      bool:
+        must:
+          - range:
+            response_time:
+              gte: "{min_response_time}"
+        filter:
+          - range:
+            timestamp:
+              gte: "{start_time}"
+              lte: "{end_time}"
+    aggs:
+      avg_response_time:
+        avg:
+          field: "response_time"
+      max_response_time:
+        max:
+          field: "response_time"
+      min_response_time:
+        min:
+          field: "response_time"
+    size: 0
+    
+    # 系统异常查询（查找Exception但排除BusinessException）
+  system_exception:
+    description: "系统异常查询 - 查找Exception但排除BusinessException"
+    indices: ["test-log*"]
+    query:
+      bool:
+        must:
+          - range:
+              "@timestamp":
+                gte: "{start_time}"
+                lte: "{end_time}"
+          - match:
+              throwable: "{exception_type}"
+        must_not:
+          - match:
+              throwable: "{exclude_exception}"
+    sort:
+      - "@timestamp": 
+          order: "desc"
+    size: 100
+    # 聚合配置 - 按应用分组统计异常数量
+    aggs:
+      aggs_by_app:
+        terms:
+          field: "appName.keyword"
+          size: 100
+    # 告警配置
+    alert:
+      enabled: true
+      threshold: 0  # 临时降低阈值至0确保触发告警
+      severity: "warning"  # 告警级别: info, warning, critical
+      cooldown: 300  # 告警冷却时间（秒）
+      message: "应用异常数量超过阈值: {app_count}"
+      channels:
+        email: true
+        webhook: false
+        syslog: false
+    
+  # 自定义查询
+  custom:
+    description: "自定义查询"
+    indices: ["{indices}"]
+    query: "{custom_query}"
+    size: 100
+
+# 查询选择器配置
+selectors:
+  # 系统异常查询选择器
+  system_exception_selector:
+    description: "系统异常查询选择器"
+    query_type: "system_exception"
+    enabled: true
+    # 告警输出模式: console, dingding_base, both
+    alert_mode: "both"
+
+# 告警输出模式配置
+alert_modes:
+  # 钉钉告警基础配置
+  dingding_base:
+    enabled: true
+    webhook_url: "https://oapi.dingtalk.com/robot/send"
+    access_token: "5ba0fa80d764cfa0eaa63698f975979687abffe71c222a193daa99a2c19479d9"
+    # 消息类型: text, markdown
+    msgtype: "text"
+    # 是否@所有人
+    at_all: false
+    # 需要@的手机号列表
+    at_mobiles: []
+
+# 时间范围预设
+time_ranges:
+  last_5_minutes: "now-5m"
+  last_15_minutes: "now-15m"
+  last_30_minutes: "now-30m"
+  last_1_hour: "now-1h"
+  last_6_hours: "now-6h"
+  last_24_hours: "now-24h"
+  last_7_days: "now-7d"
+  last_30_days: "now-30d"
+  today: "now/d"
+  yesterday: "now-1d/d"
+  this_week: "now/w"
+  last_week: "now-1w/w"
+  this_month: "now/M"
+  last_month: "now-1M/M"
+
+# 输出格式配置
+output:
+  # 默认输出格式
+  format: "table"  # 支持: table, json, csv
+  # 表格显示字段
+  table_fields: ["timestamp", "level", "message", "source"]
+  # CSV导出字段
+  csv_fields: ["timestamp", "level", "message", "source", "host", "appName", "traceId", "thread", "loggerName", "@version", "port"]
+  # 是否显示查询统计信息
+  show_stats: true
+  # 是否高亮匹配的关键词
+  highlight: true

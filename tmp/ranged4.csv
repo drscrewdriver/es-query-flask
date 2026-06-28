@@ -1,0 +1,165 @@
+throwable,@version,traceId,@timestamp,thread,port,proxy_host,proxy_port,class,spanExportable,message,host,level,spanId,appName,parentId
+"org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'enableRedisKeyspaceNotificationsInitializer' defined in class path resource [org/springframework/session/data/redis/config/annotation/web/http/RedisHttpSessionConfiguration.class]: Invocation of init method failed; nested exception is org.springframework.data.redis.RedisConnectionFailureException: Cannot get Jedis connection; nested exception is redis.clients.jedis.exceptions.JedisConnectionException: Could not get a resource from the pool
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1804)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:620)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:955)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:918)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:583)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:145)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:745)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:420)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:307)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1317)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1306)
+	at com.wn.damaishop.DamaishopServiceApplication.main(DamaishopServiceApplication.java:29)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.boot.loader.MainMethodRunner.run(MainMethodRunner.java:49)
+	at org.springframework.boot.loader.Launcher.launch(Launcher.java:108)
+	at org.springframework.boot.loader.Launcher.launch(Launcher.java:58)
+	at org.springframework.boot.loader.JarLauncher.main(JarLauncher.java:88)
+Caused by: org.springframework.data.redis.RedisConnectionFailureException: Cannot get Jedis connection; nested exception is redis.clients.jedis.exceptions.JedisConnectionException: Could not get a resource from the pool
+	at org.springframework.data.redis.connection.jedis.JedisConnectionFactory.fetchJedisConnector(JedisConnectionFactory.java:292)
+	at org.springframework.data.redis.connection.jedis.JedisConnectionFactory.getConnection(JedisConnectionFactory.java:514)
+	at org.springframework.session.data.redis.config.annotation.web.http.RedisHttpSessionConfiguration$EnableRedisKeyspaceNotificationsInitializer.afterPropertiesSet(RedisHttpSessionConfiguration.java:331)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1863)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1800)
+	... 24 common frames omitted
+Caused by: redis.clients.jedis.exceptions.JedisConnectionException: Could not get a resource from the pool
+	at redis.clients.jedis.util.Pool.getResource(Pool.java:84)
+	at redis.clients.jedis.JedisPool.getResource(JedisPool.java:370)
+	at redis.clients.jedis.JedisPool.getResource(JedisPool.java:15)
+	at org.springframework.data.redis.connection.jedis.JedisConnectionFactory.fetchJedisConnector(JedisConnectionFactory.java:283)
+	... 28 common frames omitted
+Caused by: redis.clients.jedis.exceptions.JedisConnectionException: Failed to create socket.
+	at redis.clients.jedis.DefaultJedisSocketFactory.createSocket(DefaultJedisSocketFactory.java:110)
+	at redis.clients.jedis.Connection.connect(Connection.java:226)
+	at redis.clients.jedis.BinaryClient.connect(BinaryClient.java:140)
+	at redis.clients.jedis.BinaryJedis.connect(BinaryJedis.java:310)
+	at redis.clients.jedis.BinaryJedis.initializeFromClientConfig(BinaryJedis.java:88)
+	at redis.clients.jedis.BinaryJedis.<init>(BinaryJedis.java:293)
+	at redis.clients.jedis.Jedis.<init>(Jedis.java:169)
+	at redis.clients.jedis.JedisFactory.makeObject(JedisFactory.java:177)
+	at org.apache.commons.pool2.impl.GenericObjectPool.create(GenericObjectPool.java:571)
+	at org.apache.commons.pool2.impl.GenericObjectPool.borrowObject(GenericObjectPool.java:298)
+	at org.apache.commons.pool2.impl.GenericObjectPool.borrowObject(GenericObjectPool.java:223)
+	at redis.clients.jedis.util.Pool.getResource(Pool.java:75)
+	... 31 common frames omitted
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:672)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:597)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:633)
+	at redis.clients.jedis.DefaultJedisSocketFactory.createSocket(DefaultJedisSocketFactory.java:80)
+	... 42 common frames omitted
+",1,,2025-12-11T03:55:37.659Z,main,1025,192.168.104.111,5544,org.springframework.boot.SpringApplication.reportFailure,,Application run failed,10.233.89.72,ERROR,,damaishop,
+,1,,2025-12-11T03:55:37.606Z,main,1025,192.168.104.111,5544,o.s.b.a.l.ConditionEvaluationReportLoggingListener.logMessage,,"
+
+Error starting ApplicationContext. To display the conditions report re-run your application with 'debug' enabled.",10.233.89.72,INFO,,damaishop,
+,1,,2025-12-11T03:56:43.364Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:56:46.693Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:56:53.366Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:56:56.694Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:57:03.366Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:57:06.693Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:56:13.364Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:56:16.694Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:56:23.367Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:56:26.694Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:56:33.367Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:56:36.693Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:55:46.694Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:55:53.368Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:55:56.694Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:56:03.368Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:56:06.696Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:55:43.365Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:55:13.364Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:55:16.693Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:55:23.367Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:55:26.695Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:55:33.366Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:55:36.695Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:54:56.693Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:55:03.367Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:55:06.694Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:54:43.365Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:54:46.713Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:54:53.367Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:52:43.367Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:52:46.697Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:53:43.365Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:53:46.694Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:53:53.368Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:53:56.694Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:54:03.368Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:54:06.694Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:54:13.366Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:54:16.700Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:54:23.366Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:54:26.695Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:54:33.366Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:54:36.694Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:52:53.369Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:52:56.698Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:53:03.367Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:53:06.695Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:53:13.368Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:53:16.695Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:53:23.368Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:53:26.696Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:52:33.367Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:53:33.366Z,timeoutChecker_2_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:53:36.696Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:52:26.696Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:52:36.697Z,timeoutChecker_1_1,64052,192.168.104.111,5544,io.seata.core.rpc.netty.NettyClientChannelManager.reconnect,,"Failed to get available servers: Client not connected, current status:STARTING",10.233.92.3,ERROR,,billing,
+,1,,2025-12-11T03:56:39.677Z,http-nio-8080-exec-4,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:56:43.915Z,http-nio-8080-exec-6,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:56:54.683Z,http-nio-8080-exec-5,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:56:58.923Z,http-nio-8080-exec-7,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:56:09.678Z,http-nio-8080-exec-10,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:56:13.915Z,http-nio-8080-exec-1,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:56:24.672Z,http-nio-8080-exec-2,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:56:28.915Z,http-nio-8080-exec-3,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:55:54.678Z,http-nio-8080-exec-8,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:55:58.909Z,http-nio-8080-exec-9,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:55:39.680Z,http-nio-8080-exec-5,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:55:43.915Z,http-nio-8080-exec-7,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:55:09.680Z,http-nio-8080-exec-2,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:55:13.922Z,http-nio-8080-exec-3,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:55:24.679Z,http-nio-8080-exec-4,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:55:28.910Z,http-nio-8080-exec-6,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:54:39.683Z,http-nio-8080-exec-8,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:54:54.691Z,http-nio-8080-exec-10,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:54:58.916Z,http-nio-8080-exec-1,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:54:43.916Z,http-nio-8080-exec-9,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:52:39.678Z,http-nio-8080-exec-2,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:52:43.918Z,http-nio-8080-exec-3,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:53:39.679Z,http-nio-8080-exec-10,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:53:43.908Z,http-nio-8080-exec-1,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:53:54.680Z,http-nio-8080-exec-2,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:53:58.918Z,http-nio-8080-exec-3,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:54:09.681Z,http-nio-8080-exec-4,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:54:13.915Z,http-nio-8080-exec-6,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:54:24.672Z,http-nio-8080-exec-5,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:54:28.922Z,http-nio-8080-exec-7,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:52:54.678Z,http-nio-8080-exec-4,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:52:58.916Z,http-nio-8080-exec-6,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:53:09.679Z,http-nio-8080-exec-5,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:53:13.917Z,http-nio-8080-exec-7,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:53:24.671Z,http-nio-8080-exec-8,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:53:28.908Z,http-nio-8080-exec-9,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:52:28.909Z,http-nio-8080-exec-1,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at java.lang.Thread.run(Thread.java:855),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:55:08.805Z,pool-3-thread-8,56889,192.168.104.111,5544,c.w.c.i.m.R.listApplicationIdByRoleIds.debug,,"==>  Preparing: SELECT application_id from tb_permission where id in( SELECT permission_id from tb_role_permission where role_id in ( ? , ? , ? , ? , ? , ? , ? , ? , ? , ? , ? , ? , ? , ? , ? , ? , ? , ? , ? , ? , ? , ? ) and is_deleted = 0 ) AND application_id != 0 GROUP BY application_id",idms-796bf5ccf8-l25zk,DEBUG,,risk-control-service,
+,1,,2025-12-11T03:56:39.677Z,http-nio-8080-exec-4,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:56:43.915Z,http-nio-8080-exec-6,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52),192.168.109.14,ERROR,,flowclient,
+,1,,2025-12-11T03:56:54.682Z,http-nio-8080-exec-5,64408,192.168.104.111,5544,com.uucall.util.SystemPrintOutAndErr.print,,【flow admin】	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52),192.168.109.14,ERROR,,flowclient,

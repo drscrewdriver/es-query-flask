@@ -1,0 +1,42 @@
+[
+  {
+    "@timestamp": "2024-01-15T10:30:00Z",
+    "appName": "test-app",
+    "level": "ERROR",
+    "message": "Database connection timeout",
+    "throwable": "java.sql.SQLException",
+    "host": "server-01"
+  },
+  {
+    "@timestamp": "2024-01-15T10:31:00Z",
+    "appName": "auth-service",
+    "level": "WARN",
+    "message": "Authentication attempt failed",
+    "throwable": "SecurityException",
+    "host": "server-02"
+  },
+  {
+    "@timestamp": "2024-01-15T10:32:00Z",
+    "appName": "test-app",
+    "level": "ERROR",
+    "message": "Null pointer exception",
+    "throwable": "NullPointerException",
+    "host": "server-01"
+  },
+  {
+    "@timestamp": "2024-01-15T10:33:00Z",
+    "appName": "api-gateway",
+    "level": "INFO",
+    "message": "Request processed successfully",
+    "throwable": "-",
+    "host": "server-03"
+  },
+  {
+    "@timestamp": "2024-01-15T10:34:00Z",
+    "appName": "test-app",
+    "level": "DEBUG",
+    "message": "Debug information",
+    "throwable": "-",
+    "host": "server-01"
+  }
+]
