@@ -1,0 +1,27 @@
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE and editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# .trae process files
+.trae/
+
+# Temporary files
+tmp/
+*.tmp
+*.log
+
+# Virtual environment
+venv/
+.env
+
+# CSV files (uploaded data)
+*.csv
